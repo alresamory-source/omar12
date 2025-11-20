@@ -1,0 +1,1 @@
+export default function Home(){return (<div style={{padding:20}}><h1>Next.js App جاهز</h1></div>);}

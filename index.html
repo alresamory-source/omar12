@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Offline Inmate Manager - Web</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="auth-view" class="card">
+      <h1>تسجيل الدخول</h1>
+      <input id="email" type="email" placeholder="البريد الإلكتروني" />
+      <input id="password" type="password" placeholder="كلمة المرور" />
+      <div class="row">
+        <button id="btn-login">تسجيل دخول</button>
+        <button id="btn-register">إنشاء حساب</button>
+      </div>
+      <p id="auth-msg" class="muted"></p>
+    </div>
+
+    <div id="main-view" class="hidden">
+      <header>
+        <h2>قائمة النزلاء</h2>
+        <div>
+          <input id="search" placeholder="بحث (اسم أو رقم الملف)" />
+          <button id="btn-logout">تسجيل خروج</button>
+        </div>
+      </header>
+
+      <section class="controls">
+        <button id="btn-open-add">إضافة سجين جديد</button>
+      </section>
+
+      <section id="inmates-list"></section>
+
+      <div id="modal" class="modal hidden">
+        <div class="modal-card">
+          <h3 id="modal-title">إضافة سجين</h3>
+          <input id="i-name" placeholder="الاسم" />
+          <input id="i-age" type="number" placeholder="العمر" />
+          <input id="i-file" placeholder="رقم الملف" />
+          <input id="i-entry" type="date" />
+          <input id="i-release" type="date" />
+          <input id="i-cell" placeholder="رقم الزنزانة" />
+          <select id="i-status">
+            <option value="نشط">نشط</option>
+            <option value="خارج">خارج</option>
+          </select>
+          <textarea id="i-notes" placeholder="ملاحظات"></textarea>
+          <input id="i-photo" type="file" accept="image/*" />
+          <div class="row">
+            <button id="btn-save">حفظ</button>
+            <button id="btn-cancel">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
